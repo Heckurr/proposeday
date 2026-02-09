@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Isha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* SCROLL ENABLED */
+html{ scroll-behavior:smooth; }
+body{
+    margin:0;
+    font-family: Georgia, cursive;
+    background: radial-gradient(circle, #14001f, #000);
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    color:#ffd6f0;
+}
+
+/* LOCK SCREEN */
+#lockScreen{
+    position:fixed; inset:0;
+    background:radial-gradient(circle,#2b003d,#000);
+    display:flex; justify-content:center; align-items:center;
+    z-index:50;
+}
+.lockBox{
+    background:rgba(0,0,0,0.65);
+    padding:30px; border-radius:20px;
+    box-shadow:0 0 40px #ff5fa2;
+    text-align:center;
+}
+.lockBox input{
+    padding:10px; border-radius:20px; border:none; outline:none; text-align:center;
+}
+.lockBox button{
+    margin-top:10px; padding:10px 25px; border-radius:20px;
+    border:none; background:#ff5fa2; color:white; cursor:pointer;
+}
+
+/* MAIN */
+#main{ display:none; }
+.section{
+    min-height:100vh;
+    display:flex; justify-content:center; align-items:center;
+    padding:20px 0;
+}
+.container{
+    background:rgba(0,0,0,0.6);
+    padding:25px; border-radius:25px;
+    max-width:380px; text-align:center;
+    box-shadow:0 0 40px #ff5fa2;
+}
+h1{ color:#ff9ad5; margin-bottom:10px; }
+
+/* PHOTO (BLUR BEFORE UNLOCK) */
+#photo{
+    width:100%; height:220px; object-fit:cover;
+    border-radius:15px; margin-bottom:15px;
+    box-shadow:0 0 20px rgba(255,95,162,0.6);
+    filter: blur(8px);
+    transition: filter 1.2s ease;
+}
+.unblur{ filter: blur(0); }
+
+/* SCROLL HINT */
+#scrollHint{
+    margin-top:10px;
+    font-size:14px;
+    opacity:0.9;
+    animation: bounce 1.5s infinite;
+}
+@keyframes bounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(6px); }
+}
+
+/* TYPEWRITER */
+#typewriter{
+    font-size:16px; min-height:160px; line-height:1.6;
+}
+
+/* RING BOX */
+#ringBox{
+    width:120px; height:80px; background:#8b0000;
+    margin:20px auto; border-radius:0 0 15px 15px;
+    position:relative; display:none;
+}
+#lid{
+    width:120px; height:50px; background:#b30000;
+    position:absolute; top:-50px;
+    border-radius:15px 15px 0 0;
+    transform-origin:bottom;
+    animation:openLid 1.5s forwards;
+}
+#ring{
+    position:absolute; top:10px; left:45px; font-size:30px;
+    opacity:0; animation:ringPop 1.5s forwards 1s;
+}
+@keyframes openLid{ to{ transform:rotateX(70deg);} }
+@keyframes ringPop{ to{ top:-25px; opacity:1;} }
+
+/* BUTTONS */
+button{
+    padding:12px 25px; border-radius:25px; border:none;
+    font-size:18px; margin:8px; cursor:pointer;
+}
+#yesBtn{ background:#ff2f92; color:white; }
+#noBtn{
+    background:#444; color:white; position:absolute;
+}
+
+/* YES SCREEN */
+#yesScreen{
+    position:fixed; inset:0;
+    background:radial-gradient(circle,#ff5fa2,#000);
+    display:none; justify-content:center; align-items:center;
+    z-index:40;
+}
+#yesScreen h1{
+    font-size:40px; color:white; text-shadow:0 0 20px pink;
+}
+
+/* PROMISES SECTION */
+#promisesSection{
+    background: radial-gradient(circle, #180020, #000);
+}
+#promiseText{
+    font-size:16px; line-height:1.6; min-height:140px;
+}
+.ringAnim{
+    font-size:40px; margin-top:15px;
+    animation:spin 3s linear infinite;
+}
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:absolute; color:#ff5fa2;
+    animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    from{ transform:translateY(100vh); opacity:1; }
+    to{ transform:translateY(-10vh); opacity:0; }
+}
+
+/* HEART FIREWORKS */
+.heartFire{
+    position:absolute; font-size:20px;
+    animation:explode 1.2s ease-out forwards;
+}
+@keyframes explode{
+    from{ transform:scale(0); opacity:1; }
+    to{ transform:scale(3); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOCK -->
+<div id="lockScreen">
+    <div class="lockBox">
+        <h2>🔐 Password</h2>
+        <p>Only for us ❤️</p>
+        <input type="password" id="pwd" placeholder="password">
+        <br>
+        <button onclick="unlock()">Unlock 💖</button>
+    </div>
+</div>
+
+<!-- YES SCREEN -->
+<div id="yesScreen">
+    <h1>SHE SAID YES ❤️💍</h1>
+</div>
+
+<!-- SECTION 1: PROPOSAL -->
+<section class="section" id="proposal">
+    <div class="container">
+        <h1>Dear Isha 💕</h1>
+
+        <img src="photo.jpg" id="photo" alt="Us">
+
+        <div id="typewriter"></div>
+
+        <div id="ringBox">
+            <div id="lid"></div>
+            <div id="ring">💍</div>
+        </div>
+
+        <button id="yesBtn" onclick="yesClicked()">YES 💍</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+
+        <div id="scrollHint">Scroll down ↓</div>
+    </div>
+</section>
+
+<!-- SECTION 2: PROMISES -->
+<section class="section" id="promisesSection">
+    <div class="container">
+        <h2>My Promises To You 💖</h2>
+        <div id="promiseText"></div>
+        <div class="ringAnim">💍</div>
+        <p>This ring is waiting for your finger, Isha ❤️</p>
+    </div>
+</section>
+
+<script>
+/* UNLOCK */
+function unlock(){
+    if(pwd.value==="japish"){
+        lockScreen.style.display="none";
+        main.style.display="block";
+        photo.classList.add("unblur");
+        startTyping();
+    } else alert("Wrong password 😜");
+}
+
+/* TYPEWRITER (MATURE NOTE) */
+const letter=`I won’t say big things today,
+because real feelings don’t need noise.
+
+Isha,
+tere naal reh ke main eh samajh aaya
+ke pyaar loud hona zaroori nahi,
+bas safe hona chahida hai.
+
+Tu meri zindagi ch ek sukoon wali jagah ban gayi hai.
+Jithe main bina act kare,
+bas khud reh sakda haan.
+
+I don’t promise perfection,
+but I promise honesty,
+respect,
+and choosing you every single day.
+
+No drama, no pressure —
+bas ek simple sawaal, dil ton.
+
+Will you be mine?`;
+
+let l=0;
+function startTyping(){
+    if(l<letter.length){
+        typewriter.innerHTML+=letter.charAt(l);
+        l++;
+        setTimeout(startTyping,40);
+    }
+}
+
+/* NO BUTTON */
+function moveNo(){
+    noBtn.style.left=Math.random()*80+"vw";
+    noBtn.style.top=Math.random()*80+"vh";
+}
+
+/* YES CLICK FLOW */
+function yesClicked(){
+    ringBox.style.display="block";
+    setTimeout(()=> yesScreen.style.display="flex",1200);
+    setTimeout(()=>{
+        yesScreen.style.display="none";
+        document.getElementById("promisesSection").scrollIntoView({behavior:"smooth"});
+        startPromises();
+    },3500);
+}
+
+/* PROMISES TYPEWRITER */
+const promisesArr=[
+"I promise to choose you every day ❤️\n\n",
+"I promise to protect your heart 💕\n\n",
+"I promise to support your dreams ✨\n\n",
+"I promise to annoy you forever 😌\n\n",
+"And I promise a lifetime with you 💍"
+];
+let pi=0,ci=0;
+function startPromises(){
+    if(pi<promisesArr.length){
+        if(ci<promisesArr[pi].length){
+            promiseText.innerHTML+=promisesArr[pi].charAt(ci);
+            ci++;
+            setTimeout(startPromises,40);
+        } else {
+            pi++; ci=0;
+            setTimeout(startPromises,400);
+        }
+    }
+}
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart"; h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+/* HEART FIREWORKS */
+setInterval(()=>{
+    for(let i=0;i<6;i++){
+        const f=document.createElement("div");
+        f.className="heartFire"; f.innerHTML="💖";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1200);
+    }
+},500);
+</script>
+
+<!-- MAIN WRAPPER -->
+<div id="main"></div>
+
+</body>
+</html>
